@@ -737,3 +737,5 @@ function wire() {
 }
 
 wire();
+
+document.documentElement.removeAttribute("data-i18n-pending");

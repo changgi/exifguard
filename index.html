@@ -32,7 +32,20 @@
   :focus-visible { outline: 2px solid #8a5a1f; outline-offset: 2px; }
   a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
   html { overflow-x: clip; }
+  html[data-i18n-pending] body { visibility: hidden; }
 </style>
+<script>
+/* 영문 방문자에게 한국어가 한 프레임 보이지 않도록, 첫 페인트 전에 본문을 잠시 가린다.
+   i18n.js 가 문장을 바꾼 뒤 app.js 가 이 표시를 지운다. 스크립트가 죽어도 2.5초 뒤에는 보인다. */
+(function () {
+  try {
+    var el = document.documentElement;
+    if (el.lang !== 'en') return;
+    el.setAttribute('data-i18n-pending', '1');
+    setTimeout(function () { el.removeAttribute('data-i18n-pending'); }, 2500);
+  } catch (e) {}
+})();
+</script>
 <script id="lang-boot">
 /* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
 (function () {
