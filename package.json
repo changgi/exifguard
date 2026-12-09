@@ -1,0 +1,16 @@
+{
+  "name": "exifguard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exifguard — 사진 파일의 위치·촬영시각·기기·작성자 잔존을 판정하고 메타데이터를 지운 사본을 만드는 정적 페이지 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}
