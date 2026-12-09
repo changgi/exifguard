@@ -7,6 +7,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const EN = document.documentElement.lang === "en";
 const NF = new Intl.NumberFormat(EN ? "en-US" : "ko-KR");
+const plural = (n, word) => `${NF.format(n)} ${word}${n === 1 ? "" : "s"}`;
 
 const AXES = [
   { key: "location", max: 30 },
@@ -139,35 +140,35 @@ const T = {
     axes: { location: "Location", identity: "Identity", time: "Time", hygiene: "Cleanliness" },
     code: {
       gps: {
-        title: (d) => `${NF.format(d.n)} photos carry GPS coordinates`,
+        title: (d) => `GPS coordinates — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.points || []).join(" · ")} — that point is as narrow as a home address. With a timestamp it becomes who was where, when.`,
       },
       serial: {
-        title: (d) => `${NF.format(d.n)} photos carry a device serial`,
+        title: (d) => `Device serial — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.names || []).join(", ")} — the key that ties this photo to other photos from the same camera.`,
       },
       owner: {
-        title: (d) => `${NF.format(d.n)} photos carry an author or owner name`,
+        title: (d) => `Author or owner name — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.names || []).join(", ")} — even with the name gone, serial and time link them again. Remove them together.`,
       },
       place: {
-        title: (d) => `${NF.format(d.n)} photos name a place`,
+        title: (d) => `Place name — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.names || []).join(", ")} — no coordinates, but the city or location survives as text.`,
       },
       taken: {
-        title: (d) => `${NF.format(d.n)} photos carry a capture time`,
+        title: (d) => `Capture time — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.names || []).join(", ")} — time is most dangerous when it meets a location or a serial.`,
       },
       software: {
-        title: (d) => `${NF.format(d.n)} photos name the editing software`,
+        title: (d) => `Editing software — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.names || []).join(", ")} — which tool touched the file is visible, and may contradict “unretouched”.`,
       },
       thumbnail: {
-        title: (d) => `${NF.format(d.n)} photos carry an embedded preview`,
+        title: (d) => `Embedded preview — ${plural(d.n, "photo")}`,
         text: () => "The frame before a crop can survive in the preview. What you cropped out stays inside the file.",
       },
       device: {
-        title: (d) => `${NF.format(d.n)} photos name the camera make and model`,
+        title: (d) => `Camera make and model — ${plural(d.n, "photo")}`,
         text: (d) => `${(d.names || []).join(", ")} — the device alone narrows who it was.`,
       },
       heif: {
@@ -179,7 +180,7 @@ const T = {
         text: () => "Not a photo, or truncated. Try another copy.",
       },
       no_meta: {
-        title: (d) => `${NF.format(d.n)} photos carry no metadata`,
+        title: (d) => `No metadata — ${plural(d.n, "photo")}`,
         text: () => "Nothing to strip. Faces, signs and plates in the picture are a separate matter.",
       },
     },
